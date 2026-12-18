@@ -3,11 +3,13 @@ Matplotlib Grapher Class
 """
 
 from fractions import Fraction
-import matplotlib.pyplot as plt
+
 import matplotlib.patches as mpatches
 import matplotlib.path as mpath
-from .grapher import Grapher
+import matplotlib.pyplot as plt
+
 from ..curves import Curves
+from .grapher import Grapher
 
 
 class MatplotlibGrapher(Grapher):
@@ -39,8 +41,7 @@ class MatplotlibGrapher(Grapher):
         This method is used to plot the graph.
         It raises a NotImplementedError as it needs to be implemented in the derived class.
         """
-        simplified_resolution = Fraction(
-            self.resolution[0], self.resolution[1])
+        simplified_resolution = Fraction(self.resolution[0], self.resolution[1])
         numerator, denominator = simplified_resolution.numerator, simplified_resolution.denominator
         while numerator > 10 or denominator > 10:
             numerator /= 2
@@ -60,17 +61,23 @@ class MatplotlibGrapher(Grapher):
         Path = mpath.Path
         for curve in curves:
             if len(curve) == 4:
-                path_curve = Path(
-                    curve, [Path.MOVETO, Path.CURVE4, Path.CURVE4, Path.CURVE4])
+                path_curve = Path(curve, [Path.MOVETO, Path.CURVE4, Path.CURVE4, Path.CURVE4])
             else:
                 path_curve = Path(curve, [Path.MOVETO, Path.LINETO])
-            path_patch = mpatches.PathPatch(
-                path_curve, aa=None, fc="none", ec=None, lw=0.5)
+            path_patch = mpatches.PathPatch(path_curve, aa=None, fc="none", ec=None, lw=0.5)
             ax.add_patch(path_patch)
 
         plt.show()
 
-    def save_plot(self, frame: int, curves: Curves, output_dir: str, output_filename: str, title: str, linspace: int = 50):
+    def save_plot(
+        self,
+        frame: int,
+        curves: Curves,
+        output_dir: str,
+        output_filename: str,
+        title: str,
+        linspace: int = 50,
+    ):
         """
         Saves the current plot to a file.
 
@@ -80,8 +87,7 @@ class MatplotlibGrapher(Grapher):
         Raises:
             NotImplementedError: This function is not implemented yet.
         """
-        simplified_resolution = Fraction(
-            self.resolution[0], self.resolution[1])
+        simplified_resolution = Fraction(self.resolution[0], self.resolution[1])
         numerator, denominator = simplified_resolution.numerator, simplified_resolution.denominator
         while numerator > 10 or denominator > 10:
             numerator /= 2
@@ -101,13 +107,11 @@ class MatplotlibGrapher(Grapher):
         Path = mpath.Path
         for curve in curves:
             if len(curve) == 4:
-                path_curve = Path(
-                    curve, [Path.MOVETO, Path.CURVE4, Path.CURVE4, Path.CURVE4])
+                path_curve = Path(curve, [Path.MOVETO, Path.CURVE4, Path.CURVE4, Path.CURVE4])
             else:
                 path_curve = Path(curve, [Path.MOVETO, Path.LINETO])
-            path_patch = mpatches.PathPatch(
-                path_curve, aa=None, fc="none", ec=None, lw=0.5)
+            path_patch = mpatches.PathPatch(path_curve, aa=None, fc="none", ec=None, lw=0.5)
             ax.add_patch(path_patch)
 
-        plt.savefig(f'{output_dir}/{output_filename}.png')
+        plt.savefig(f"{output_dir}/{output_filename}.png")
         plt.close()

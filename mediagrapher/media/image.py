@@ -5,10 +5,11 @@ Image Class
 import os
 from io import BytesIO
 
-import numpy as np
 import cv2
+import numpy as np
 import requests
 from PIL import Image, ImageOps
+
 from .media import Media
 
 
@@ -26,13 +27,18 @@ class ImageMedia(Media):
         - __init__(self, url=None, filename=None): Initializes the ImageMedia object.
         - __str__(self) -> str: Returns a string representation of the ImageMedia object.
         - to_numpy_array(self) -> np.ndarray: Converts the image object to a NumPy array.
-        - get_canny(self, low_threshold, high_threshold) -> np.ndarray: Applies Canny edge detection to the image.
+        - get_canny(self, low_threshold, high_threshold) -> np.ndarray: Applies Canny edge detection
+            to the image.
         - get_sobel(self) -> np.ndarray: Applies Sobel edge detection to the image.
-        - resize_resolution(self, width: int, height: int) -> None: Resizes the image object to the specified resolution.
-        - resize_scale(self, scale: float) -> None: Resizes the image object by the specified scale factor.
+        - resize_resolution(self, width: int, height: int) -> None: Resizes the image object to the
+            specified resolution.
+        - resize_scale(self, scale: float) -> None: Resizes the image object by the specified scale
+            factor.
         - rotate(self, angle: float) -> None: Rotates the image object by the specified angle.
-        - change_format(self, new_format: str) -> None: Changes the format of the image object to the specified format.
-        - convert_to_png(self) -> np.ndarray: Changes the image to a transparent PNG and only keeps the original subject.
+        - change_format(self, new_format: str) -> None: Changes the format of the image object to
+            the specified format.
+        - convert_to_png(self) -> np.ndarray: Changes the image to a transparent PNG and only keeps
+            the original subject.
     """
 
     def __init__(self, url=None, filename=None):
@@ -58,25 +64,21 @@ class ImageMedia(Media):
             try:
                 response = requests.get(url, allow_redirects=True, timeout=10)
             except requests.exceptions.ConnectionError as e:
-                raise ValueError(
-                    f"URL {url} does not exist or is not accessible") from e
+                raise ValueError(f"URL {url} does not exist or is not accessible") from e
 
             if not response.ok:
-                raise ValueError(
-                    f"URL {url} does not exist or is not accessible")
+                raise ValueError(f"URL {url} does not exist or is not accessible")
 
-            content_type = response.headers.get('content-type')
-            if 'image' not in content_type:
-                raise ValueError(
-                    f"URL {url} is not a valid image file")
+            content_type = response.headers.get("content-type")
+            if "image" not in content_type:
+                raise ValueError(f"URL {url} is not a valid image file")
 
             self.image = Image.open(BytesIO(response.content))
             self.resolution = self.image.size
 
         else:
             if not os.path.isfile(filename):
-                raise FileNotFoundError(
-                    f"File {filename} does not exist in the current directory")
+                raise FileNotFoundError(f"File {filename} does not exist in the current directory")
             self.image = Image.open(filename)
             self.resolution = self.image.size
 
@@ -130,10 +132,12 @@ class ImageMedia(Media):
         src = cv2.GaussianBlur(self.to_numpy_array(), (3, 3), 0)
         gray = cv2.cvtColor(src, cv2.COLOR_BGR2GRAY)
 
-        grad_x = cv2.Sobel(gray, ddepth, 1, 0, ksize=3, scale=scale,
-                           delta=delta, borderType=cv2.BORDER_DEFAULT)
-        grad_y = cv2.Sobel(gray, ddepth, 0, 1, ksize=3, scale=scale,
-                           delta=delta, borderType=cv2.BORDER_DEFAULT)
+        grad_x = cv2.Sobel(
+            gray, ddepth, 1, 0, ksize=3, scale=scale, delta=delta, borderType=cv2.BORDER_DEFAULT
+        )
+        grad_y = cv2.Sobel(
+            gray, ddepth, 0, 1, ksize=3, scale=scale, delta=delta, borderType=cv2.BORDER_DEFAULT
+        )
 
         abs_grad_x = cv2.convertScaleAbs(grad_x)
         abs_grad_y = cv2.convertScaleAbs(grad_y)
@@ -160,7 +164,8 @@ class ImageMedia(Media):
             scale (float): The scale factor to resize the image object.
         """
         self.image = self.image.resize(
-            (int(self.resolution[0] * scale), int(self.resolution[1] * scale)))
+            (int(self.resolution[0] * scale), int(self.resolution[1] * scale))
+        )
         self.resolution = self.image.size
 
     def rotate(self, angle: float) -> None:
