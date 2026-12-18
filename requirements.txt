@@ -1,7 +1,7 @@
 about-time==4.2.1
 astroid==3.0.2
 asttokens==2.4.1
-Brotli==1.1.0
+Brotli==1.2.1
 certifi==2024.7.4
 cfgv==3.4.0
 charset-normalizer==3.3.2
