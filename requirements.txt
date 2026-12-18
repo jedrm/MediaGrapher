@@ -16,7 +16,7 @@ exceptiongroup==1.2.0
 executing==2.0.1
 ffmpeg-python==0.2.0
 filelock==3.13.1
-fonttools==4.47.0
+fonttools==4.60.2
 future==0.18.3
 grapheme==0.6.0
 identify==2.5.33
