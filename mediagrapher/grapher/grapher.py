@@ -3,6 +3,7 @@ Grapher Class
 """
 
 import abc
+
 from ..curves import Curves
 
 
@@ -10,7 +11,8 @@ class Grapher(metaclass=abc.ABCMeta):
     """
     The Grapher class is an abstract base class that defines the interface for graphing operations.
 
-    This class provides the common methods and attributes that any derived graphing class should implement.
+    This class provides the common methods and attributes that any derived graphing class should
+    implement.
     It cannot be instantiated directly and must be subclassed to create a concrete graphing class.
 
     Attributes:
@@ -24,11 +26,13 @@ class Grapher(metaclass=abc.ABCMeta):
 
     @classmethod
     def __subclasshook__(cls, subclass):
-        return (hasattr(subclass, 'load_data_source') and
-                callable(subclass.load_data_source) and
-                hasattr(subclass, 'extract_text') and
-                callable(subclass.extract_text) or
-                NotImplemented)
+        return (
+            hasattr(subclass, "load_data_source")
+            and callable(subclass.load_data_source)
+            and hasattr(subclass, "extract_text")
+            and callable(subclass.extract_text)
+            or NotImplemented
+        )
 
     @abc.abstractmethod
     def __init__(self, filename: str, resolution: tuple):
@@ -43,7 +47,15 @@ class Grapher(metaclass=abc.ABCMeta):
         raise NotImplementedError
 
     @abc.abstractmethod
-    def save_plot(self, frame: int, curves: Curves, output_dir: str, output_filename: str, title: str, linspace: int = 50):
+    def save_plot(
+        self,
+        frame: int,
+        curves: Curves,
+        output_dir: str,
+        output_filename: str,
+        title: str,
+        linspace: int = 50,
+    ):
         """
         Saves the current plot to a file.
 

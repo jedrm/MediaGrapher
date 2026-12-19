@@ -2,9 +2,9 @@
 Curves class
 """
 
-from typing import List, Tuple
 import numpy as np
 import potrace
+
 from .media.media import Media
 
 
@@ -12,7 +12,8 @@ class Curves:
     """
     Represents a collection of curves extracted from a media object.
 
-    The Curves class provides methods to retrieve segments and coordinates of the curves in the path.
+    The Curves class provides methods to retrieve segments and coordinates of the curves in the
+    path.
     It also includes functions to calculate linear and cubic Bezier curves.
 
     Attributes:
@@ -22,13 +23,19 @@ class Curves:
 
     Methods:
         __init__(self, media: Media, algorithm: str = "Canny"): Initializes the Curves object.
-        get_segments(self) -> List[List[Tuple[float, float]]]: Returns a list of segments in the path.
-        get_coordinates(self, linspace: int = 50) -> List[List[List[float]]]: Returns the coordinates of the curves in the path.
-        linear_bezier_curve(self, start_point: int, end_point: int, t: float) -> float: Calculates the linear Bezier curve.
-        cubic_bezier_curve(self, start_point: int, end_point: int, c1: int, c2: int, t: float) -> float: Calculates the cubic Bezier curve.
+        get_segments(self) -> List[List[Tuple[float, float]]]: Returns a list of segments in the
+            path.
+        get_coordinates(self, linspace: int = 50) -> List[List[List[float]]]: Returns the
+            coordinates of the curves in the path.
+        linear_bezier_curve(self, start_point: int, end_point: int, t: float) -> float: Calculates
+            the linear Bezier curve.
+        cubic_bezier_curve(self, start_point: int, end_point: int, c1: int, c2: int, t: float) ->
+            float: Calculates the cubic Bezier curve.
     """
 
-    def __init__(self, media: Media, algorithm: str = "Canny", thresholds: Tuple[int, int] = (50, 150)):
+    def __init__(
+        self, media: Media, algorithm: str = "Canny", thresholds: tuple[int, int] = (50, 150)
+    ):
         """
         Initializes the Curves object.
 
@@ -42,7 +49,9 @@ class Curves:
         """
         match algorithm:
             case "Canny":
-                self.media = media.get_canny(low_threshold=thresholds[0], high_threshold=thresholds[1])
+                self.media = media.get_canny(
+                    low_threshold=thresholds[0], high_threshold=thresholds[1]
+                )
             case "Sobel":
                 self.media = media.get_sobel()
             case _:
@@ -54,16 +63,18 @@ class Curves:
         self.bitmap = potrace.Bitmap(self.media)
         self.path = self.bitmap.trace()
 
-    def get_segments(self) -> List[List[Tuple[float, float]]]:
+    def get_segments(self) -> list[list[tuple[float, float]]]:
         """
-        Returns a list of segments in the path, where each segment is represented as a list of integers.
+        Returns a list of segments in the path, where each segment is represented as a list of
+        integers.
 
         Each segment consists of a start point, an end point, and control points (if applicable).
         If the segment is a corner, it will have a single control point 'c'.
         If the segment is a curve, it will have two control points 'c1' and 'c2'.
 
         Returns:
-            List[List[float]]: A list of segments, where each segment is represented as a list of integers.
+            List[List[float]]: A list of segments, where each segment is represented as a list of
+                integers.
         """
         segments = []
         for curve in self.path:
@@ -81,15 +92,17 @@ class Curves:
                 start_point = segment.end_point
         return segments
 
-    def get_coordinates(self, linspace: int = 50) -> List[List[List[float]]]:
+    def get_coordinates(self, linspace: int = 50) -> list[list[list[float]]]:
         """
         Returns the coordinates of the curves in the path.
 
         Args:
-            linspace (int): The number of points to generate along each curve segment. Default is 100.
+            linspace (int): The number of points to generate along each curve segment. Default is
+                100.
 
         Returns:
-            List[List[List[float], List[float]]]: A list of coordinates for each curve segment in the path.
+            List[List[List[float], List[float]]]: A list of coordinates for each curve segment in
+                the path.
                 Each coordinate is represented as a list of x and y values.
         """
         coordinates = []
@@ -108,15 +121,11 @@ class Curves:
 
                     t = np.linspace(0, 1, linspace)
 
-                    first_line_x = list(map(
-                        self.linear_bezier_curve, start_x, c_x, t))
-                    first_line_y = list(map(
-                        self.linear_bezier_curve, start_y, c_y, t))
+                    first_line_x = list(map(self.linear_bezier_curve, start_x, c_x, t))
+                    first_line_y = list(map(self.linear_bezier_curve, start_y, c_y, t))
 
-                    second_line_x = list(map(
-                        self.linear_bezier_curve, c_x, end_x, t))
-                    second_line_y = list(map(
-                        self.linear_bezier_curve, c_y, end_y, t))
+                    second_line_x = list(map(self.linear_bezier_curve, c_x, end_x, t))
+                    second_line_y = list(map(self.linear_bezier_curve, c_y, end_y, t))
 
                     coordinates.append([first_line_x, first_line_y])
                     coordinates.append([second_line_x, second_line_y])
@@ -132,10 +141,8 @@ class Curves:
 
                     t = np.linspace(0, 1, linspace)
 
-                    curve_x = list(map(self.cubic_bezier_curve,
-                                       start_x, c1_x, c2_x, end_x, t))
-                    curve_y = list(map(self.cubic_bezier_curve,
-                                       start_y, c1_y, c2_y, end_y, t))
+                    curve_x = list(map(self.cubic_bezier_curve, start_x, c1_x, c2_x, end_x, t))
+                    curve_y = list(map(self.cubic_bezier_curve, start_y, c1_y, c2_y, end_y, t))
 
                     coordinates.append([curve_x, curve_y])
                 start_x, start_y = end_x, end_y
@@ -155,7 +162,9 @@ class Curves:
         """
         return (1 - t) * start_point + t * end_point
 
-    def cubic_bezier_curve(self, start_point: int, c1: int, c2: int, end_point: int, t: float) -> float:
+    def cubic_bezier_curve(
+        self, start_point: int, c1: int, c2: int, end_point: int, t: float
+    ) -> float:
         """
         Returns the cubic Bezier curve.
 
@@ -169,4 +178,9 @@ class Curves:
         Returns:
             int: The cubic Bezier curve.
         """
-        return (1 - t) ** 3 * start_point + 3 * (1 - t) ** 2 * t * c1 + 3 * (1 - t) * t ** 2 * c2 + t ** 3 * end_point
+        return (
+            (1 - t) ** 3 * start_point
+            + 3 * (1 - t) ** 2 * t * c1
+            + 3 * (1 - t) * t**2 * c2
+            + t**3 * end_point
+        )

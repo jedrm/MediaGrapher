@@ -2,11 +2,12 @@
 Tests for the curves module.
 """
 
-import pytest
 import numpy as np
 import potrace
-from mediagrapher.media.image import ImageMedia
+import pytest
+
 from mediagrapher.curves import Curves
+from mediagrapher.media.image import ImageMedia
 
 
 @pytest.fixture
@@ -75,7 +76,9 @@ def test_curves_init_fail(sample_image, algorithm):
         Curves(sample_image, algorithm)
 
 
-@pytest.mark.parametrize("start_point, end_point, t, expected_result", [(0, 10, 0.5, 5), (5, 15, 0.2, 7)])
+@pytest.mark.parametrize(
+    "start_point, end_point, t, expected_result", [(0, 10, 0.5, 5), (5, 15, 0.2, 7)]
+)
 def test_linear_bezier_curve(sample_curves, start_point, end_point, t, expected_result):
     """
     Test the linear Bezier curve function.
@@ -94,7 +97,10 @@ def test_linear_bezier_curve(sample_curves, start_point, end_point, t, expected_
     assert result == expected_result
 
 
-@pytest.mark.parametrize("start_point, end_point, c1, c2, t, expected_result", [(0, 10, 2, 8, 0.5, 5), (1, 3, -1, 4, 0.5, 1.625)])
+@pytest.mark.parametrize(
+    "start_point, end_point, c1, c2, t, expected_result",
+    [(0, 10, 2, 8, 0.5, 5), (1, 3, -1, 4, 0.5, 1.625)],
+)
 def test_cubic_bezier_curve(sample_curves, start_point, end_point, c1, c2, t, expected_result):
     """
     Test the cubic_bezier_curve function.
@@ -111,8 +117,7 @@ def test_cubic_bezier_curve(sample_curves, start_point, end_point, c1, c2, t, ex
     Returns:
     - None
     """
-    result = sample_curves.cubic_bezier_curve(
-        start_point, c1, c2, end_point, t)
+    result = sample_curves.cubic_bezier_curve(start_point, c1, c2, end_point, t)
     assert result == expected_result
 
 
@@ -152,7 +157,10 @@ def test_get_coordinates(sample_curves):
     coordinates = sample_curves.get_coordinates()
     assert isinstance(coordinates, list)
     assert all(isinstance(coordinate, list) for coordinate in coordinates)
-    assert all(isinstance(values, list)
-               for coordinate in coordinates for values in coordinate)
-    assert all(isinstance(value, float)
-               for coordinate in coordinates for values in coordinate for value in values)
+    assert all(isinstance(values, list) for coordinate in coordinates for values in coordinate)
+    assert all(
+        isinstance(value, float)
+        for coordinate in coordinates
+        for values in coordinate
+        for value in values
+    )

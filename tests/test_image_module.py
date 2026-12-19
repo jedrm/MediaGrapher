@@ -3,10 +3,11 @@ Testing the image module.
 """
 
 import os
-import pytest
-import numpy as np
-from mediagrapher.media.image import ImageMedia
 
+import numpy as np
+import pytest
+
+from mediagrapher.media.image import ImageMedia
 
 TEST_IMAGE_DIR = os.path.join("src", "tests", "test_images")
 
@@ -68,7 +69,10 @@ def test_image_media_str_representation(sample_image):
     Returns:
         None
     """
-    expected_str = f"ImageMedia(url={sample_image.url}, filename={sample_image.filename}), resolution={sample_image.resolution}"
+    expected_str = (
+        f"ImageMedia(url={sample_image.url}, filename={sample_image.filename}), "
+        f"resolution={sample_image.resolution}"
+    )
     assert str(sample_image) == expected_str
 
 
@@ -130,7 +134,8 @@ def test_rotate(sample_image, angle):
     - None
 
     Raises:
-    - AssertionError: If the new resolution of the image after rotation is not equal to the original resolution.
+    - AssertionError: If the new resolution of the image after rotation is not equal to the original
+        resolution.
     """
 
     # Assuming rotation by 90 degrees preserves resolution

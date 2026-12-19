@@ -4,7 +4,7 @@ Open-source command-line interface program to convert images and videos into Mat
 
 ## Setup
 
-**NOTE**: This program only works for Python 3.10 and above.
+**NOTE**: This program only works for Python 3.11 and above.
 
 ### Install system dependencies
 
